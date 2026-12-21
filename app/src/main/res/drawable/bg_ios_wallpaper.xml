@@ -1,26 +1,10 @@
-package com.example.androidapp.ui
-
-import android.Manifest
-import android.content.pm.PackageManager
-import android.net.Uri
-import android.os.Bundle
-import android.provider.OpenableColumns
-import android.widget.Toast
-import androidx.activity.OnBackPressedCallback
-import androidx.activity.result.contract.ActivityResultContracts
-import androidx.appcompat.app.AppCompatActivity
-import androidx.core.content.ContextCompat
-import androidx.lifecycle.Lifecycle
-import androidx.lifecycle.lifecycleScope
-import androidx.lifecycle.repeatOnLifecycle
-import com.example.androidapp.apps.InternalAppsHost
-import com.example.androidapp.core.DeviceBridge
-import com.example.androidapp.core.SystemCore
-import com.example.androidapp.data.AppId
-import com.example.androidapp.data.OsCatalog
-import com.example.androidapp.data.OsScreenState
-import com.example.androidapp.data.OsStateManager
-import com.example.androidapp.databinding.ActivityMainBinding
-import com.example.androidapp.shell.HomeShell
-import com.example.androidapp.shell.SystemShell
-import kotlinx.coroutines.launch
+<?xml version="1.0" encoding="utf-8"?>
+<shape xmlns:android="[http://schemas.android.com/apk/res/android](http://schemas.android.com/apk/res/android)"
+    android:shape="rectangle">
+    <gradient
+        android:angle="135"
+        android:startColor="#0B1026"
+        android:centerColor="#1E2B58"
+        android:endColor="#3A1C4A"
+        android:type="linear" />
+</shape>

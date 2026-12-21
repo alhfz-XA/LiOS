@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Strings -->
+    <string name="app_name">iOS 26 Simulator</string>
+    <string name="search_hint">Cari aplikasi atau pengaturan...</string>
+    <string name="unlock_hint">Ketuk atau geser ke atas untuk membuka</string>
+    <string name="control_center_title">Control Center</string>
+    <string name="notification_center_title">Notification Center</string>
+    <string name="app_library_title">App Library</string>
+    <string name="clear_all">Bersihkan</string>
+    <string name="close_label">Tutup</string>
+
+    <!-- Colors: iOS 26 Glass & System Palette -->
+    <color name="ios_wallpaper_dark">#0B132B</color>
+    <color name="ios_wallpaper_light">#1D4ED8</color>
+    <color name="ios_surface_dark">#12141A</color>
+    <color name="ios_surface_card">#CC1E2430</color>
+    <color name="ios_glass_panel">#E6151A24</color>
+    <color name="ios_dock_bg">#99252D3D</color>
+    <color name="ios_island_bg">#FF000000</color>
+    <color name="ios_accent_blue">#0A84FF</color>
+    <color name="ios_accent_green">#30D158</color>
+    <color name="ios_accent_orange">#FF9F0A</color>
+    <color name="ios_accent_red">#FF453A</color>
+    <color name="ios_accent_purple">#BF5AF2</color>
+    <color name="ios_text_primary">#FFFFFF</color>
+    <color name="ios_text_secondary">#B3FFFFFF</color>
+    <color name="ios_indicator">#CCFFFFFF</color>
+
+    <!-- Theme -->
+    <style name="Theme.IosSimulator" parent="Theme.Material3.Dark.NoActionBar">
+        <item name="colorPrimary">@color/ios_accent_blue</item>
+        <item name="colorOnPrimary">@color/ios_text_primary</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+    </style>
+</resources>

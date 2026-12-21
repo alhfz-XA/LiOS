@@ -16,7 +16,6 @@ import androidx.lifecycle.repeatOnLifecycle
 import com.example.androidapp.apps.InternalAppsHost
 import com.example.androidapp.core.DeviceBridge
 import com.example.androidapp.core.SystemCore
-import com.example.androidapp.data.AppCatalogHelper
 import com.example.androidapp.data.AppId
 import com.example.androidapp.data.OsCatalog
 import com.example.androidapp.data.OsScreenState

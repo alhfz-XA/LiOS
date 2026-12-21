@@ -3,24 +3,24 @@
     android:id="@+id/rootContainer"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/ios_wallpaper_dark">
+    android:background="@drawable/bg_ios_wallpaper">
 
-    <!-- LAYER 1: HOME SCREEN (Widget, Grid Aplikasi, Spotlight Trigger, Dock) -->
+    <!-- LAYER 1: HOME SCREEN -->
     <FrameLayout
         android:id="@+id/homeContainer"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:paddingTop="58dp"
-        android:paddingBottom="24dp">
+        android:paddingTop="62dp"
+        android:paddingBottom="22dp">
 
         <ScrollView
             android:id="@+id/homeScrollView"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             android:clipToPadding="false"
-            android:paddingStart="16dp"
-            android:paddingEnd="16dp"
-            android:paddingBottom="132dp"
+            android:paddingStart="18dp"
+            android:paddingEnd="18dp"
+            android:paddingBottom="148dp"
             android:scrollbars="none">
 
             <LinearLayout
@@ -33,7 +33,7 @@
                     android:id="@+id/widgetContainer"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginBottom="16dp"
+                    android:layout_marginBottom="20dp"
                     android:orientation="horizontal" />
 
                 <GridLayout
@@ -45,13 +45,15 @@
             </LinearLayout>
         </ScrollView>
 
+        <!-- Spotlight Pill -->
         <LinearLayout
             android:id="@+id/spotlightTrigger"
             android:layout_width="wrap_content"
-            android:layout_height="34dp"
+            android:layout_height="32dp"
             android:layout_gravity="bottom|center_horizontal"
-            android:layout_marginBottom="92dp"
-            android:background="@color/ios_dock_bg"
+            android:layout_marginBottom="102dp"
+            android:background="@drawable/bg_ios_dock"
+            android:elevation="2dp"
             android:gravity="center"
             android:paddingStart="16dp"
             android:paddingEnd="16dp">
@@ -59,23 +61,27 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="🔍  Search &amp; App Library"
+                android:fontFamily="sans-serif-medium"
+                android:text="🔍  Search"
                 android:textColor="@color/ios_text_primary"
                 android:textSize="12sp" />
         </LinearLayout>
 
+        <!-- Floating Glass Dock -->
         <LinearLayout
             android:id="@+id/dockContainer"
             android:layout_width="match_parent"
-            android:layout_height="76dp"
+            android:layout_height="82dp"
             android:layout_gravity="bottom"
             android:layout_marginStart="16dp"
             android:layout_marginEnd="16dp"
-            android:layout_marginBottom="8dp"
-            android:background="@color/ios_dock_bg"
+            android:layout_marginBottom="10dp"
+            android:background="@drawable/bg_ios_dock"
+            android:elevation="6dp"
             android:gravity="center"
             android:orientation="horizontal"
-            android:padding="8dp" />
+            android:paddingStart="12dp"
+            android:paddingEnd="12dp" />
     </FrameLayout>
 
     <!-- LAYER 2: APP LIBRARY & SPOTLIGHT SEARCH OVERLAY -->
@@ -83,13 +89,13 @@
         android:id="@+id/appLibraryOverlay"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:background="@color/ios_glass_panel"
+        android:background="#E6101322"
         android:clickable="true"
         android:focusable="true"
         android:orientation="vertical"
-        android:paddingStart="16dp"
-        android:paddingTop="60dp"
-        android:paddingEnd="16dp"
+        android:paddingStart="18dp"
+        android:paddingTop="64dp"
+        android:paddingEnd="18dp"
         android:paddingBottom="32dp"
         android:visibility="gone">
 
@@ -103,41 +109,47 @@
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
+                android:fontFamily="sans-serif-medium"
                 android:text="@string/app_library_title"
                 android:textColor="@color/ios_text_primary"
-                android:textSize="22sp"
+                android:textSize="26sp"
                 android:textStyle="bold" />
 
             <TextView
                 android:id="@+id/btnCloseLibrary"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:padding="8dp"
+                android:background="@drawable/bg_ios_dock"
+                android:paddingStart="14dp"
+                android:paddingTop="6dp"
+                android:paddingEnd="14dp"
+                android:paddingBottom="6dp"
                 android:text="@string/close_label"
                 android:textColor="@color/ios_accent_blue"
-                android:textSize="15sp"
+                android:textSize="14sp"
                 android:textStyle="bold" />
         </LinearLayout>
 
         <EditText
             android:id="@+id/etSpotlightSearch"
             android:layout_width="match_parent"
-            android:layout_height="44dp"
-            android:layout_marginTop="12dp"
-            android:layout_marginBottom="12dp"
-            android:background="@color/ios_surface_card"
+            android:layout_height="46dp"
+            android:layout_marginTop="14dp"
+            android:layout_marginBottom="14dp"
+            android:background="@drawable/bg_ios_glass_card"
             android:hint="@string/search_hint"
             android:inputType="text"
-            android:paddingStart="14dp"
-            android:paddingEnd="14dp"
+            android:paddingStart="18dp"
+            android:paddingEnd="18dp"
             android:textColor="@color/ios_text_primary"
             android:textColorHint="@color/ios_text_secondary"
-            android:textSize="14sp" />
+            android:textSize="15sp" />
 
         <ScrollView
             android:layout_width="match_parent"
             android:layout_height="0dp"
-            android:layout_weight="1">
+            android:layout_weight="1"
+            android:scrollbars="none">
 
             <LinearLayout
                 android:id="@+id/libraryContentContainer"
@@ -152,40 +164,45 @@
         android:id="@+id/appHostOverlay"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:background="@color/ios_surface_dark"
+        android:background="#F50D0D12"
         android:clickable="true"
         android:focusable="true"
         android:orientation="vertical"
-        android:paddingTop="56dp"
+        android:paddingTop="58dp"
         android:paddingBottom="28dp"
         android:visibility="gone">
 
         <LinearLayout
             android:id="@+id/appHostHeader"
             android:layout_width="match_parent"
-            android:layout_height="48dp"
+            android:layout_height="52dp"
             android:gravity="center_vertical"
             android:orientation="horizontal"
-            android:paddingStart="16dp"
-            android:paddingEnd="16dp">
+            android:paddingStart="18dp"
+            android:paddingEnd="18dp">
 
             <TextView
                 android:id="@+id/tvAppHostTitle"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
+                android:fontFamily="sans-serif-medium"
                 android:textColor="@color/ios_text_primary"
-                android:textSize="20sp"
+                android:textSize="22sp"
                 android:textStyle="bold" />
 
             <TextView
                 android:id="@+id/btnAppHostClose"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:padding="8dp"
+                android:background="@drawable/bg_ios_dock"
+                android:paddingStart="14dp"
+                android:paddingTop="6dp"
+                android:paddingEnd="14dp"
+                android:paddingBottom="6dp"
                 android:text="@string/close_label"
                 android:textColor="@color/ios_accent_blue"
-                android:textSize="15sp"
+                android:textSize="14sp"
                 android:textStyle="bold" />
         </LinearLayout>
 
@@ -201,13 +218,13 @@
         android:id="@+id/lockScreenOverlay"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:background="@color/ios_glass_panel"
+        android:background="@drawable/bg_ios_wallpaper"
         android:clickable="true"
         android:focusable="true"
-        android:paddingStart="24dp"
-        android:paddingTop="76dp"
-        android:paddingEnd="24dp"
-        android:paddingBottom="34dp"
+        android:paddingStart="28dp"
+        android:paddingTop="84dp"
+        android:paddingEnd="28dp"
+        android:paddingBottom="38dp"
         android:visibility="visible">
 
         <LinearLayout
@@ -220,30 +237,35 @@
                 android:id="@+id/tvLockDate"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:textColor="@color/ios_text_secondary"
-                android:textSize="17sp" />
+                android:fontFamily="sans-serif-medium"
+                android:letterSpacing="0.02"
+                android:textColor="#E6FFFFFF"
+                android:textSize="19sp" />
 
             <TextView
                 android:id="@+id/tvLockTime"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
+                android:layout_marginTop="-6dp"
+                android:fontFamily="sans-serif-medium"
+                android:letterSpacing="-0.03"
                 android:textColor="@color/ios_text_primary"
-                android:textSize="68sp"
+                android:textSize="78sp"
                 android:textStyle="bold" />
 
             <TextView
                 android:id="@+id/tvLockStatus"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="4dp"
-                android:textColor="@color/ios_text_secondary"
+                android:layout_marginTop="2dp"
+                android:textColor="#B3FFFFFF"
                 android:textSize="13sp" />
 
             <LinearLayout
                 android:id="@+id/lockNotifPreview"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="28dp"
+                android:layout_marginTop="32dp"
                 android:orientation="vertical" />
         </LinearLayout>
 
@@ -256,9 +278,10 @@
 
             <TextView
                 android:id="@+id/btnLockTorch"
-                android:layout_width="52dp"
-                android:layout_height="52dp"
-                android:background="@color/ios_surface_card"
+                android:layout_width="54dp"
+                android:layout_height="54dp"
+                android:background="@drawable/bg_ios_dock"
+                android:elevation="4dp"
                 android:gravity="center"
                 android:text="🔦"
                 android:textSize="22sp" />
@@ -268,17 +291,19 @@
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
+                android:fontFamily="sans-serif-medium"
                 android:gravity="center"
                 android:padding="12dp"
                 android:text="@string/unlock_hint"
-                android:textColor="@color/ios_text_secondary"
+                android:textColor="#CCFFFFFF"
                 android:textSize="13sp" />
 
             <TextView
                 android:id="@+id/btnLockCamera"
-                android:layout_width="52dp"
-                android:layout_height="52dp"
-                android:background="@color/ios_surface_card"
+                android:layout_width="54dp"
+                android:layout_height="54dp"
+                android:background="@drawable/bg_ios_dock"
+                android:elevation="4dp"
                 android:gravity="center"
                 android:text="📷"
                 android:textSize="22sp" />
@@ -290,76 +315,12 @@
         android:id="@+id/notificationCenterOverlay"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:background="@color/ios_glass_panel"
-        android:clickable="true"
-        android:focusable="true"
-        android:orientation="vertical"
-        android:paddingStart="16dp"
-        android:paddingTop="60dp"
-        android:paddingEnd="16dp"
-        android:paddingBottom="32dp"
-        android:visibility="gone">
-
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:gravity="center_vertical"
-            android:orientation="horizontal">
-
-            <TextView
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:text="@string/notification_center_title"
-                android:textColor="@color/ios_text_primary"
-                android:textSize="22sp"
-                android:textStyle="bold" />
-
-            <TextView
-                android:id="@+id/btnClearNotifs"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:padding="8dp"
-                android:text="@string/clear_all"
-                android:textColor="@color/ios_accent_red"
-                android:textSize="14sp" />
-
-            <TextView
-                android:id="@+id/btnCloseNotifCenter"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:padding="8dp"
-                android:text="@string/close_label"
-                android:textColor="@color/ios_accent_blue"
-                android:textSize="14sp"
-                android:textStyle="bold" />
-        </LinearLayout>
-
-        <ScrollView
-            android:layout_width="match_parent"
-            android:layout_height="0dp"
-            android:layout_marginTop="12dp"
-            android:layout_weight="1">
-
-            <LinearLayout
-                android:id="@+id/notifListContainer"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="vertical" />
-        </ScrollView>
-    </LinearLayout>
-
-    <!-- LAYER 6: CONTROL CENTER OVERLAY -->
-    <LinearLayout
-        android:id="@+id/controlCenterOverlay"
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:background="@color/ios_glass_panel"
+        android:background="#E6101322"
         android:clickable="true"
         android:focusable="true"
         android:orientation="vertical"
         android:paddingStart="18dp"
-        android:paddingTop="60dp"
+        android:paddingTop="64dp"
         android:paddingEnd="18dp"
         android:paddingBottom="32dp"
         android:visibility="gone">
@@ -374,71 +335,159 @@
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
+                android:fontFamily="sans-serif-medium"
+                android:text="@string/notification_center_title"
+                android:textColor="@color/ios_text_primary"
+                android:textSize="26sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/btnClearNotifs"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="8dp"
+                android:background="@drawable/bg_ios_dock"
+                android:paddingStart="12dp"
+                android:paddingTop="6dp"
+                android:paddingEnd="12dp"
+                android:paddingBottom="6dp"
+                android:text="@string/clear_all"
+                android:textColor="@color/ios_accent_red"
+                android:textSize="13sp" />
+
+            <TextView
+                android:id="@+id/btnCloseNotifCenter"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_ios_dock"
+                android:paddingStart="12dp"
+                android:paddingTop="6dp"
+                android:paddingEnd="12dp"
+                android:paddingBottom="6dp"
+                android:text="@string/close_label"
+                android:textColor="@color/ios_accent_blue"
+                android:textSize="13sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+        <ScrollView
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_marginTop="16dp"
+            android:layout_weight="1"
+            android:scrollbars="none">
+
+            <LinearLayout
+                android:id="@+id/notifListContainer"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical" />
+        </ScrollView>
+    </LinearLayout>
+
+    <!-- LAYER 6: CONTROL CENTER OVERLAY -->
+    <LinearLayout
+        android:id="@+id/controlCenterOverlay"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="#E6101322"
+        android:clickable="true"
+        android:focusable="true"
+        android:orientation="vertical"
+        android:paddingStart="20dp"
+        android:paddingTop="64dp"
+        android:paddingEnd="20dp"
+        android:paddingBottom="32dp"
+        android:visibility="gone">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:fontFamily="sans-serif-medium"
                 android:text="@string/control_center_title"
                 android:textColor="@color/ios_text_primary"
-                android:textSize="22sp"
+                android:textSize="24sp"
                 android:textStyle="bold" />
 
             <TextView
                 android:id="@+id/btnCloseControlCenter"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:padding="8dp"
+                android:background="@drawable/bg_ios_dock"
+                android:paddingStart="14dp"
+                android:paddingTop="6dp"
+                android:paddingEnd="14dp"
+                android:paddingBottom="6dp"
                 android:text="@string/close_label"
                 android:textColor="@color/ios_accent_blue"
-                android:textSize="15sp"
+                android:textSize="14sp"
                 android:textStyle="bold" />
         </LinearLayout>
 
         <GridLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
+            android:layout_marginTop="20dp"
             android:columnCount="2"
             android:useDefaultMargins="true">
 
             <TextView
                 android:id="@+id/btnCcWifi"
                 android:layout_width="0dp"
-                android:layout_height="64dp"
+                android:layout_height="72dp"
                 android:layout_columnWeight="1"
-                android:background="@color/ios_surface_card"
+                android:background="@drawable/bg_ios_glass_card"
+                android:fontFamily="sans-serif-medium"
                 android:gravity="center"
                 android:text="Wi-Fi"
                 android:textColor="@color/ios_text_primary"
+                android:textSize="15sp"
                 android:textStyle="bold" />
 
             <TextView
                 android:id="@+id/btnCcTorch"
                 android:layout_width="0dp"
-                android:layout_height="64dp"
+                android:layout_height="72dp"
                 android:layout_columnWeight="1"
-                android:background="@color/ios_surface_card"
+                android:background="@drawable/bg_ios_glass_card"
+                android:fontFamily="sans-serif-medium"
                 android:gravity="center"
                 android:text="🔦 Senter"
                 android:textColor="@color/ios_text_primary"
+                android:textSize="15sp"
                 android:textStyle="bold" />
 
             <TextView
                 android:id="@+id/btnCcDnd"
                 android:layout_width="0dp"
-                android:layout_height="64dp"
+                android:layout_height="72dp"
                 android:layout_columnWeight="1"
-                android:background="@color/ios_surface_card"
+                android:background="@drawable/bg_ios_glass_card"
+                android:fontFamily="sans-serif-medium"
                 android:gravity="center"
                 android:text="🌙 Fokus"
                 android:textColor="@color/ios_text_primary"
+                android:textSize="15sp"
                 android:textStyle="bold" />
 
             <TextView
                 android:id="@+id/btnCcLock"
                 android:layout_width="0dp"
-                android:layout_height="64dp"
+                android:layout_height="72dp"
                 android:layout_columnWeight="1"
-                android:background="@color/ios_surface_card"
+                android:background="@drawable/bg_ios_glass_card"
+                android:fontFamily="sans-serif-medium"
                 android:gravity="center"
                 android:text="🔒 Kunci Layar"
                 android:textColor="@color/ios_text_primary"
+                android:textSize="15sp"
                 android:textStyle="bold" />
         </GridLayout>
 
@@ -446,14 +495,15 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
-            android:background="@color/ios_surface_card"
+            android:background="@drawable/bg_ios_glass_card"
             android:orientation="vertical"
-            android:padding="14dp">
+            android:padding="18dp">
 
             <TextView
                 android:id="@+id/tvBrightnessValue"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
+                android:fontFamily="sans-serif-medium"
                 android:text="☀️ Kecerahan Layar: 70%"
                 android:textColor="@color/ios_text_primary"
                 android:textSize="14sp" />
@@ -462,7 +512,7 @@
                 android:id="@+id/seekBrightness"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="6dp"
+                android:layout_marginTop="8dp"
                 android:max="100"
                 android:progress="70" />
 
@@ -470,7 +520,8 @@
                 android:id="@+id/tvVolumeValue"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="14dp"
+                android:layout_marginTop="16dp"
+                android:fontFamily="sans-serif-medium"
                 android:text="🔊 Volume Media"
                 android:textColor="@color/ios_text_primary"
                 android:textSize="14sp" />
@@ -479,7 +530,7 @@
                 android:id="@+id/seekVolume"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="6dp"
+                android:layout_marginTop="8dp"
                 android:max="100" />
         </LinearLayout>
 
@@ -492,79 +543,81 @@
             <TextView
                 android:id="@+id/btnCcCalc"
                 android:layout_width="0dp"
-                android:layout_height="56dp"
-                android:layout_marginEnd="6dp"
+                android:layout_height="64dp"
+                android:layout_marginEnd="10dp"
                 android:layout_weight="1"
-                android:background="@color/ios_surface_card"
+                android:background="@drawable/bg_ios_glass_card"
                 android:gravity="center"
                 android:text="🧮"
-                android:textSize="22sp" />
+                android:textSize="24sp" />
 
             <TextView
                 android:id="@+id/btnCcClock"
                 android:layout_width="0dp"
-                android:layout_height="56dp"
-                android:layout_marginEnd="6dp"
+                android:layout_height="64dp"
+                android:layout_marginEnd="10dp"
                 android:layout_weight="1"
-                android:background="@color/ios_surface_card"
+                android:background="@drawable/bg_ios_glass_card"
                 android:gravity="center"
                 android:text="⏱️"
-                android:textSize="22sp" />
+                android:textSize="24sp" />
 
             <TextView
                 android:id="@+id/btnCcCamera"
                 android:layout_width="0dp"
-                android:layout_height="56dp"
-                android:layout_marginEnd="6dp"
+                android:layout_height="64dp"
+                android:layout_marginEnd="10dp"
                 android:layout_weight="1"
-                android:background="@color/ios_surface_card"
+                android:background="@drawable/bg_ios_glass_card"
                 android:gravity="center"
                 android:text="📷"
-                android:textSize="22sp" />
+                android:textSize="24sp" />
 
             <TextView
                 android:id="@+id/btnCcSettings"
                 android:layout_width="0dp"
-                android:layout_height="56dp"
+                android:layout_height="64dp"
                 android:layout_weight="1"
-                android:background="@color/ios_surface_card"
+                android:background="@drawable/bg_ios_glass_card"
                 android:gravity="center"
                 android:text="⚙️"
-                android:textSize="22sp" />
+                android:textSize="24sp" />
         </LinearLayout>
     </LinearLayout>
 
-    <!-- LAYER 7: STATUS BAR & DYNAMIC ISLAND (Selalu di atas) -->
+    <!-- LAYER 7: STATUS BAR & DYNAMIC ISLAND -->
     <LinearLayout
         android:id="@+id/statusBarContainer"
         android:layout_width="match_parent"
-        android:layout_height="48dp"
+        android:layout_height="52dp"
         android:layout_gravity="top"
         android:gravity="center_vertical"
         android:orientation="horizontal"
-        android:paddingStart="16dp"
-        android:paddingEnd="16dp">
+        android:paddingStart="20dp"
+        android:paddingEnd="20dp">
 
         <TextView
             android:id="@+id/tvStatusTime"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
+            android:fontFamily="sans-serif-medium"
             android:text="09:41"
             android:textColor="@color/ios_text_primary"
-            android:textSize="14sp"
+            android:textSize="15sp"
             android:textStyle="bold" />
 
         <LinearLayout
             android:id="@+id/dynamicIslandPill"
             android:layout_width="wrap_content"
-            android:layout_height="30dp"
-            android:background="@color/ios_island_bg"
+            android:layout_height="32dp"
+            android:background="@drawable/bg_ios_pill"
+            android:elevation="8dp"
             android:gravity="center"
-            android:minWidth="108dp"
+            android:minWidth="116dp"
             android:orientation="horizontal"
-            android:paddingStart="12dp"
-            android:paddingEnd="12dp">
+            android:paddingStart="14dp"
+            android:paddingEnd="14dp">
 
             <TextView
                 android:id="@+id/tvIslandIcon"
@@ -579,6 +632,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="6dp"
+                android:fontFamily="sans-serif-medium"
                 android:text="iOS 26"
                 android:textColor="@color/ios_text_primary"
                 android:textSize="12sp"
@@ -590,6 +644,7 @@
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
+            android:fontFamily="sans-serif-medium"
             android:gravity="end"
             android:text="Wi-Fi 100%"
             android:textColor="@color/ios_text_primary"
@@ -601,15 +656,16 @@
     <FrameLayout
         android:id="@+id/homeIndicatorArea"
         android:layout_width="match_parent"
-        android:layout_height="24dp"
+        android:layout_height="26dp"
         android:layout_gravity="bottom">
 
         <View
             android:id="@+id/homeIndicator"
-            android:layout_width="132dp"
+            android:layout_width="136dp"
             android:layout_height="5dp"
             android:layout_gravity="center"
-            android:background="@color/ios_indicator" />
+            android:background="@drawable/bg_ios_pill"
+            android:backgroundTint="#CCFFFFFF" />
     </FrameLayout>
 
 </FrameLayout>
